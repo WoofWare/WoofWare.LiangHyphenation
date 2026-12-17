@@ -49,7 +49,7 @@ module TestSuffixCompression =
         if word.Length < 2 then
             [||]
         else
-            let priorities = Array.zeroCreate<byte> (word.Length - 1)
+            let priorities = Array.zeroCreate<byte>(word.Length - 1)
             let extended = "." + word.ToLowerInvariant () + "."
 
             /// Find child with given char in the binary tree (Left = sibling, Right = child)

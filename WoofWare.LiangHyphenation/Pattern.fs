@@ -21,8 +21,8 @@ module Pattern =
     /// Parse a Liang hyphenation pattern (e.g., ".hy3p" or "4ab1c" or ".ace4")
     /// Returns the characters and a priority vector of length Chars.Length + 1.
     let parse (pattern : string) : ParsedPattern =
-        let chars = ResizeArray<char> ()
-        let priorities = ResizeArray<byte> ()
+        let chars = ResizeArray<char>()
+        let priorities = ResizeArray<byte>()
         let mutable pendingPriority = 0uy
 
         for c in pattern do
