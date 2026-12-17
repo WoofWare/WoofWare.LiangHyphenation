@@ -99,7 +99,7 @@ module PackedTrieSerialization =
             match readVersion with
             // v1 wrote the char via BinaryWriter.Write(char) (UTF-8); ReadChar reverses that. v1 never
             // contained lone surrogates (Write(char) would have thrown), so ReadChar is always safe here.
-            | 1uy -> fun () -> int<char> (reader.ReadChar ())
+            | 1uy -> fun () -> int<char>(reader.ReadChar ())
             // v2 writes a raw little-endian UTF-16 code unit, which can hold a lone surrogate half.
             | 2uy -> fun () -> int (reader.ReadUInt16 ())
             | v -> failwith $"Unsupported PackedTrie version: %d{int v} (supported: 1, 2)"

@@ -18,7 +18,7 @@ module Hyphenation =
             [||]
         else
             // Priorities at inter-letter positions (word.Length - 1 positions)
-            let priorities = Array.zeroCreate<byte> (word.Length - 1)
+            let priorities = Array.zeroCreate<byte>(word.Length - 1)
 
             // Extended word with boundary markers.
             // PERF: in future, stop allocating here
@@ -81,7 +81,7 @@ module Hyphenation =
     /// You probably want to use `LanguageData.load` to acquire the PackedTrie.
     let getHyphenationPoints (trie : PackedTrie) (word : string) : int array =
         let priorities = hyphenate trie word
-        let result = ResizeArray<int> ()
+        let result = ResizeArray<int>()
 
         for i = 0 to priorities.Length - 1 do
             if priorities.[i] % 2uy = 1uy then

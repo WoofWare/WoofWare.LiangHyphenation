@@ -79,7 +79,7 @@ module NaiveTrie =
         if word.Length < 2 then
             [||]
         else
-            let priorities = Array.zeroCreate<byte> (word.Length - 1)
+            let priorities = Array.zeroCreate<byte>(word.Length - 1)
             let extended = "." + word.ToLowerInvariant () + "."
 
             for start = 0 to extended.Length - 1 do
@@ -318,7 +318,9 @@ module NulGenerators =
             let! leadingDigit = Gen.optionOf Generators.priorityDigit
             let! charCount = Gen.choose (1, 6)
             let! chars = Gen.listOfLength charCount charGen
-            let! trailingDigits = Gen.listOfLength charCount (Gen.optionOf Generators.priorityDigit)
+
+            let! trailingDigits =
+                Gen.listOfLength charCount (Gen.optionOf Generators.priorityDigit)
 
             let sb = System.Text.StringBuilder ()
             leadingDigit |> Option.iter (sb.Append >> ignore)

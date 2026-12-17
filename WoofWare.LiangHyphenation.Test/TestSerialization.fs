@@ -30,7 +30,7 @@ module TestSerialization =
             failwith $"Embedded resource '%s{resourceName}' not found. Available: %s{available}"
 
         use reader = new StreamReader (stream)
-        let patterns = ResizeArray<string> ()
+        let patterns = ResizeArray<string>()
         let mutable line = reader.ReadLine ()
 
         while not (isNull line) do
@@ -177,7 +177,9 @@ module TestSerialization =
             let! leadingDigit = Gen.optionOf Generators.priorityDigit
             let! charCount = Gen.choose (1, 8)
             let! chars = Gen.listOfLength charCount patternCharStr
-            let! trailingDigits = Gen.listOfLength charCount (Gen.optionOf Generators.priorityDigit)
+
+            let! trailingDigits =
+                Gen.listOfLength charCount (Gen.optionOf Generators.priorityDigit)
 
             let sb = System.Text.StringBuilder ()
             leadingDigit |> Option.iter (sb.Append >> ignore<System.Text.StringBuilder>)
@@ -194,7 +196,7 @@ module TestSerialization =
     let private astralPatternList : Gen<string list> =
         Gen.listOf astralPattern |> Gen.map (List.truncate 30)
 
-    let languageCases = UnionCases.all<KnownLanguage> ()
+    let languageCases = UnionCases.all<KnownLanguage>()
 
     [<TestCaseSource(nameof languageCases)>]
     [<Explicit("Run this test to regenerate the embedded resource file")>]
@@ -290,7 +292,7 @@ module TestSerialization =
         let trie = builder.Build ()
 
         let exn =
-            Assert.Throws<exn> (fun () -> PackedTrieSerialization.serialize trie |> ignore<byte array>)
+            Assert.Throws<exn>(fun () -> PackedTrieSerialization.serialize trie |> ignore<byte array>)
 
         exn.Message.Contains "301" |> shouldEqual true
 
@@ -364,7 +366,7 @@ module TestSerialization =
         let payload = gzipBytes header
 
         let exn =
-            Assert.Throws<exn> (fun () -> PackedTrieSerialization.deserialize payload |> ignore<PackedTrie>)
+            Assert.Throws<exn>(fun () -> PackedTrieSerialization.deserialize payload |> ignore<PackedTrie>)
 
         exn.Message.Contains "version" |> shouldEqual true
 

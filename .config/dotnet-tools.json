@@ -3,19 +3,19 @@
   "isRoot": true,
   "tools": {
     "fantomas": {
-      "version": "7.0.5",
+      "version": "8.1.3",
       "commands": [
         "fantomas"
       ]
     },
     "fsharp-analyzers": {
-      "version": "0.34.1",
+      "version": "0.43.1",
       "commands": [
         "fsharp-analyzers"
       ]
     },
     "woofware.nunittestrunner": {
-      "version": "0.3.11",
+      "version": "0.3.23",
       "commands": [
         "woofware.nunittestrunner"
       ]

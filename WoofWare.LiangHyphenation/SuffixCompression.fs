@@ -87,7 +87,7 @@ module SuffixCompression =
     /// Perform suffix compression on the trie, merging equivalent subtries.
     /// Returns a mapping from original nodes to canonical nodes.
     let compress (root : LinkedTrieNode option) : Dictionary<LinkedTrieNode, LinkedTrieNode> =
-        let canonical = Dictionary<int, ResizeArray<LinkedTrieNode>> ()
+        let canonical = Dictionary<int, ResizeArray<LinkedTrieNode>>()
         let mapping = Dictionary<LinkedTrieNode, LinkedTrieNode> referenceComparer
 
         let rec compressNode (node : LinkedTrieNode) : LinkedTrieNode =
@@ -100,7 +100,7 @@ module SuffixCompression =
 
             match canonical.TryGetValue h with
             | false, _ ->
-                let bucket = ResizeArray<LinkedTrieNode> ()
+                let bucket = ResizeArray<LinkedTrieNode>()
                 bucket.Add node
                 canonical.[h] <- bucket
                 mapping.[node] <- node

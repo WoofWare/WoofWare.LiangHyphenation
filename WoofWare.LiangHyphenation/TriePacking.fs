@@ -11,7 +11,7 @@ module TriePacking =
     /// Collect all unique nodes and the alphabet from the trie
     let collectNodesAndAlphabet (root : LinkedTrieNode option) : LinkedTrieNode array * int<alphabetIndex> array =
         let nodes = HashSet<LinkedTrieNode> HashIdentity.Reference
-        let chars = HashSet<char> ()
+        let chars = HashSet<char>()
 
         let rec visit (isRoot : bool) (node : LinkedTrieNode option) =
             match node with
@@ -82,8 +82,7 @@ module TriePacking =
         | Some rootNode ->
 
             // Assign state IDs (rootNode = state 0)
-            let nodeToState =
-                Dictionary<LinkedTrieNode, int<trieState>> (HashIdentity.Reference)
+            let nodeToState = Dictionary<LinkedTrieNode, int<trieState>>(HashIdentity.Reference)
 
             nodeToState.[rootNode] <- 0<trieState>
             let mutable nextState = 1<trieState>
@@ -107,8 +106,8 @@ module TriePacking =
             // Packing state
             let mutable dataSize = stateCount * alphabetSize // Initial estimate
             let mutable data = Array.create dataSize PackedTrieEntry.Empty
-            let occupied = HashSet<int> ()
-            let usedBases = HashSet<int> ()
+            let occupied = HashSet<int>()
+            let usedBases = HashSet<int>()
             let bases = Array.create stateCount 0<trieIndex>
 
             // Pattern priorities indexed by state
