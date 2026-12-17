@@ -8,7 +8,7 @@ module internal Tracing =
     /// Debug tracing controlled by WOOFWARE_LIANG_HYPHENATION_DEBUG environment variable.
     /// Set to "1" or "true" to enable tracing to stderr.
     /// Only available in DEBUG builds.
-    let private debugEnabled =
+    let internal debugEnabled =
         match Environment.GetEnvironmentVariable "WOOFWARE_LIANG_HYPHENATION_DEBUG" with
         | null -> false
         | s -> s = "1" || String.Equals (s, "true", StringComparison.OrdinalIgnoreCase)
